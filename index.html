@@ -1,117 +1,31 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11101a">
-  <meta name="description" content="A personal archive of fanart, original characters and illustrations worth keeping.">
-  <title>Fanart Archive — programeieixp</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f2ef"><meta name="description" content="A little gallery of art, characters and things worth remembering.">
+<title>little gallery — programeieixp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="page-glow page-glow-one" aria-hidden="true"></div>
-  <div class="page-glow page-glow-two" aria-hidden="true"></div>
-
-  <header class="site-header">
-    <a class="brand" href="#" aria-label="Fanart Archive home">
-      <span class="brand-mark" aria-hidden="true">✳</span>
-      <span class="brand-copy"><strong>fanart archive</strong><small>by programeieixp</small></span>
-    </a>
-    <div class="header-right">
-      <span class="header-note"><span class="status-dot"></span> personal collection</span>
-      <button class="icon-button" id="themeBtn" type="button" aria-label="Switch to light theme" title="Toggle theme">
-        <span class="theme-icon" aria-hidden="true">☾</span>
-      </button>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <div class="hero-copy">
-        <p class="eyebrow"><span></span> A LITTLE CORNER OF THE INTERNET</p>
-        <h1>Art worth<br><em>keeping.</em></h1>
-        <p class="hero-description">A personal collection of illustrations, characters and little details that deserve a place to stay.</p>
-        <a class="hero-link" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
-        <div class="hero-stamp"><span>✳</span><small>COLLECTED<br>WITH CARE</small></div>
-        <div class="hero-caption">VOL. 01 <span>—</span> DIGITAL ART</div>
-      </div>
-    </section>
-
-    <section class="collection-section" id="collection">
-      <div class="section-heading">
-        <div><p class="eyebrow">THE COLLECTION</p><h2>Saved moments<span class="accent-dot">.</span></h2></div>
-        <p class="section-aside">Browse the archive<br>at your own pace.</p>
-      </div>
-
-      <div class="toolbar">
-        <label class="search-box">
-          <span class="search-symbol" aria-hidden="true">⌕</span>
-          <input id="searchInput" type="search" placeholder="Search artwork, artist, category…" aria-label="Search artwork">
-          <kbd>/</kbd>
-        </label>
-        <div class="toolbar-actions">
-          <label class="sort-wrap"><span>Sort</span>
-            <select id="sortSelect" aria-label="Sort artworks">
-              <option value="newest">Newest first</option>
-              <option value="oldest">Oldest first</option>
-              <option value="title">Title A–Z</option>
-            </select>
-          </label>
-          <button class="subtle-button" id="favoritesToggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Favorites <b id="favoriteCount">0</b></button>
-        </div>
-      </div>
-
-      <div class="filter-row" role="group" aria-label="Filter by category">
-        <button class="filter-tab active" data-filter="all" type="button">All works <span>08</span></button>
-        <button class="filter-tab" data-filter="anime" type="button">Anime</button>
-        <button class="filter-tab" data-filter="game" type="button">Game</button>
-        <button class="filter-tab" data-filter="oc" type="button">Original characters</button>
-      </div>
-
-      <div class="results-line"><span><b id="resultCount">0</b> pieces in the archive</span><span class="results-decoration">✳ &nbsp; CURATED COLLECTION</span></div>
-      <section class="gallery" id="gallery" aria-label="Artwork gallery" aria-live="polite"></section>
-
-      <div class="empty-state hidden" id="emptyState">
-        <span class="empty-symbol">✳</span>
-        <h3>Nothing here just yet.</h3>
-        <p>Try another search or switch to a different filter.</p>
-        <button class="subtle-button" id="resetFilters" type="button">Reset filters</button>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <a class="footer-brand" href="#">✳ &nbsp; fanart archive</a>
-    <span>Made to keep the things we love.</span>
-    <span class="footer-year">© <span id="year"></span> programeieixp</span>
-  </footer>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork viewer">
-    <button class="lightbox-backdrop" id="lightboxBackdrop" type="button" aria-label="Close artwork viewer"></button>
-    <div class="lightbox-panel">
-      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
-      <button class="lightbox-nav nav-prev" id="navPrev" type="button" aria-label="Previous artwork">←</button>
-      <figure class="lightbox-figure">
-        <div class="lightbox-media">
-          <img id="lightboxImg" src="" alt="" class="lightbox-image">
-          <div class="image-loading" id="imageLoading"><span></span></div>
-        </div>
-        <figcaption class="lightbox-info">
-          <div><p class="eyebrow">FROM THE ARCHIVE</p><h2 id="lightboxTitle">Artwork</h2><p id="lightboxArtist">by Tiw</p></div>
-          <span id="lightboxCategory" class="lightbox-category">OC</span>
-        </figcaption>
-      </figure>
-      <button class="lightbox-nav nav-next" id="navNext" type="button" aria-label="Next artwork">→</button>
-      <p class="lightbox-counter" id="lightboxCounter"></p>
-    </div>
-  </div>
-
-  <script src="script.js"></script>
-</body>
-</html>
+<header class="topbar"><a class="wordmark" href="#"><span class="mark">✳</span> little gallery<span class="wordmark-dot">.</span></a><nav><a href="#gallerySection">Gallery</a><a href="#about">About</a></nav><button class="theme-toggle" id="themeBtn" aria-label="Toggle color theme">☼</button></header>
+<main>
+<section class="intro">
+  <div class="intro-copy"><p class="kicker"><span class="kicker-line"></span> A PERSONAL ART COLLECTION</p><h1>Little things,<br><em>lovingly kept.</em></h1><p class="intro-text">A quiet corner for illustrations, characters and all the art that makes a day a little brighter.</p><a class="discover" href="#gallerySection">Wander through <span>↘</span></a></div>
+  <div class="intro-visual"><div class="visual-frame"><img src="images/IMG_7831.png" alt="Featured artwork from the collection"><span class="frame-label">A FAVOURITE FROM THE ARCHIVE</span></div><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✧</span><span class="visual-note">collected<br>with care ♡</span></div>
+  <div class="intro-bottom"><span>EST. 2026</span><span>ART • CHARACTERS • MEMORIES</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+<section class="gallery-section" id="gallerySection">
+ <div class="section-head"><div><p class="kicker">THE COLLECTION / 001</p><h2>A shelf of <em>inspiration.</em></h2></div><p class="section-note">Every picture has a little story.<br>Here are some worth keeping.</p></div>
+ <div class="controls"><label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Find something..." aria-label="Search artwork"><kbd>/</kbd></label><div class="control-right"><button class="favorite-filter" id="favoritesToggle" aria-pressed="false">♡ <span>Saved</span> <b id="favoriteCount">0</b></button><select id="sortSelect" aria-label="Sort gallery"><option value="newest">Recently added</option><option value="oldest">Oldest first</option><option value="title">Name A–Z</option></select></div></div>
+ <div class="filter-line"><div class="filters" role="group" aria-label="Artwork filters"><button class="filter-tab active" data-filter="all">Everything</button><button class="filter-tab" data-filter="oc">Characters</button></div><span class="piece-count"><b id="resultCount">8</b> PIECES</span></div>
+ <div class="gallery" id="gallery" aria-live="polite"></div>
+ <div class="empty-state hidden" id="emptyState"><span>✿</span><h3>No little treasures found.</h3><p>Try another search or clear your filters.</p><button id="resetFilters">Show everything</button></div>
+</section>
+<section class="about" id="about"><span class="about-flower">✿</span><div><p class="kicker">A NOTE FROM THE CURATOR</p><h2>Made of pixels.<br><em>Kept with feeling.</em></h2></div><p class="about-copy">This is a personal archive — a place to gather the art and characters I want to remember. Thank you for stopping by and taking a look.</p></section>
+</main>
+<footer><a class="wordmark" href="#"><span class="mark">✳</span> little gallery<span class="wordmark-dot">.</span></a><span>THANK YOU FOR VISITING ♡</span><span>© <span id="year"></span> PROGRAMEIEXP</span></footer>
+<div class="viewer" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork viewer"><button class="viewer-backdrop" id="lightboxBackdrop" aria-label="Close viewer"></button><div class="viewer-content"><button class="viewer-close" id="lightboxClose" aria-label="Close">×</button><button class="viewer-arrow prev" id="navPrev" aria-label="Previous">←</button><figure><div class="viewer-image-wrap"><img id="lightboxImg" alt=""></div><figcaption><div><span>FROM THE LITTLE GALLERY</span><h2 id="lightboxTitle"></h2><p id="lightboxArtist">by programeieixp</p></div><b id="lightboxCounter"></b></figcaption></figure><button class="viewer-arrow next" id="navNext" aria-label="Next">→</button></div></div>
+<script src="script.js"></script>
+</body></html>
