@@ -1,126 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="A premium fanart gallery showcasing anime, game, and original character artwork.">
-    <title>programeieixp fanart</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11101a">
+  <meta name="description" content="A personal archive of fanart, original characters and illustrations worth keeping.">
+  <title>Fanart Archive — programeieixp</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="header-content">
-            <div class="logo">
-                <span class="logo-icon">🩷</span>
-                <h1 class="logo-text">programeieixp fanart</h1>
-            </div>
-            <div class="header-actions">
-                <button class="theme-btn" id="themeBtn" aria-label="Toggle theme">
-                    <span class="theme-icon">🌙</span>
-                </button>
-            </div>
-        </div>
-    </header>
+  <div class="page-glow page-glow-one" aria-hidden="true"></div>
+  <div class="page-glow page-glow-two" aria-hidden="true"></div>
 
-    <!-- Main Content -->
-    <main class="main">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="hero-background">
-                <div class="gradient-orb orb-1"></div>
-                <div class="gradient-orb orb-2"></div>
-            </div>
-            <div class="hero-content">
-                <h2 class="hero-title">The Fanart Archive</h2>
-                <p class="hero-subtitle">A personal archive of art worth keeping.</p>
-            </div>
-        </section>
-
-        <!-- Search & Filter Section -->
-        <section class="controls">
-            <div class="search-wrapper">
-                <input 
-                    type="text" 
-                    id="searchInput" 
-                    class="search-input" 
-                    placeholder="Search artwork or artist..."
-                    aria-label="Search gallery"
-                >
-                <span class="search-icon">⌕</span>
-            </div>
-
-            <div class="filter-group">
-                <button class="filter-tab active" data-filter="all">All</button>
-                <button class="filter-tab" data-filter="anime">Anime</button>
-                <button class="filter-tab" data-filter="game">Game</button>
-                <button class="filter-tab" data-filter="oc">OC</button>
-            </div>
-        </section>
-
-        <!-- Results Info -->
-        <div class="results-info">
-            <span id="resultCount">0</span>
-            <span class="results-label">artworks</span>
-        </div>
-
-        <!-- Gallery -->
-        <section class="gallery" id="gallery" aria-live="polite"></section>
-
-        <!-- Empty State -->
-        <div class="empty-state hidden" id="emptyState">
-            <div class="empty-content">
-                <span class="empty-icon">✨</span>
-                <h3 class="empty-title">No artworks found</h3>
-                <p class="empty-text">Try adjusting your filters or search terms</p>
-            </div>
-        </div>
-    </main>
-
-    <!-- Lightbox -->
-    <div class="lightbox" id="lightbox" aria-hidden="true">
-        <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
-        
-        <div class="lightbox-container">
-            <button class="lightbox-close" id="lightboxClose" aria-label="Close">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-
-            <button class="lightbox-nav nav-prev" id="navPrev" aria-label="Previous">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-            </button>
-
-            <div class="lightbox-media">
-                <img id="lightboxImg" src="" alt="" class="lightbox-image">
-                <div class="image-loading" id="imageLoading">
-                    <div class="spinner"></div>
-                </div>
-            </div>
-
-            <button class="lightbox-nav nav-next" id="navNext" aria-label="Next">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-            </button>
-
-            <div class="lightbox-info">
-                <h3 id="lightboxTitle" class="lightbox-title">Title</h3>
-                <p id="lightboxArtist" class="lightbox-artist">Artist</p>
-                <span id="lightboxCategory" class="lightbox-category">Category</span>
-            </div>
-        </div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Fanart Archive home">
+      <span class="brand-mark" aria-hidden="true">✳</span>
+      <span class="brand-copy"><strong>fanart archive</strong><small>by programeieixp</small></span>
+    </a>
+    <div class="header-right">
+      <span class="header-note"><span class="status-dot"></span> personal collection</span>
+      <button class="icon-button" id="themeBtn" type="button" aria-label="Switch to light theme" title="Toggle theme">
+        <span class="theme-icon" aria-hidden="true">☾</span>
+      </button>
     </div>
+  </header>
 
-    <!-- Toast Notification -->
-    <div class="toast" id="toast" role="status" aria-live="polite">
-        <span id="toastText"></span>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> A LITTLE CORNER OF THE INTERNET</p>
+        <h1>Art worth<br><em>keeping.</em></h1>
+        <p class="hero-description">A personal collection of illustrations, characters and little details that deserve a place to stay.</p>
+        <a class="hero-link" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-orbit orbit-a"></div><div class="hero-orbit orbit-b"></div>
+        <div class="hero-stamp"><span>✳</span><small>COLLECTED<br>WITH CARE</small></div>
+        <div class="hero-caption">VOL. 01 <span>—</span> DIGITAL ART</div>
+      </div>
+    </section>
+
+    <section class="collection-section" id="collection">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE COLLECTION</p><h2>Saved moments<span class="accent-dot">.</span></h2></div>
+        <p class="section-aside">Browse the archive<br>at your own pace.</p>
+      </div>
+
+      <div class="toolbar">
+        <label class="search-box">
+          <span class="search-symbol" aria-hidden="true">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search artwork, artist, category…" aria-label="Search artwork">
+          <kbd>/</kbd>
+        </label>
+        <div class="toolbar-actions">
+          <label class="sort-wrap"><span>Sort</span>
+            <select id="sortSelect" aria-label="Sort artworks">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </label>
+          <button class="subtle-button" id="favoritesToggle" type="button" aria-pressed="false"><span aria-hidden="true">♡</span> Favorites <b id="favoriteCount">0</b></button>
+        </div>
+      </div>
+
+      <div class="filter-row" role="group" aria-label="Filter by category">
+        <button class="filter-tab active" data-filter="all" type="button">All works <span>08</span></button>
+        <button class="filter-tab" data-filter="anime" type="button">Anime</button>
+        <button class="filter-tab" data-filter="game" type="button">Game</button>
+        <button class="filter-tab" data-filter="oc" type="button">Original characters</button>
+      </div>
+
+      <div class="results-line"><span><b id="resultCount">0</b> pieces in the archive</span><span class="results-decoration">✳ &nbsp; CURATED COLLECTION</span></div>
+      <section class="gallery" id="gallery" aria-label="Artwork gallery" aria-live="polite"></section>
+
+      <div class="empty-state hidden" id="emptyState">
+        <span class="empty-symbol">✳</span>
+        <h3>Nothing here just yet.</h3>
+        <p>Try another search or switch to a different filter.</p>
+        <button class="subtle-button" id="resetFilters" type="button">Reset filters</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="footer-brand" href="#">✳ &nbsp; fanart archive</a>
+    <span>Made to keep the things we love.</span>
+    <span class="footer-year">© <span id="year"></span> programeieixp</span>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork viewer">
+    <button class="lightbox-backdrop" id="lightboxBackdrop" type="button" aria-label="Close artwork viewer"></button>
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">×</button>
+      <button class="lightbox-nav nav-prev" id="navPrev" type="button" aria-label="Previous artwork">←</button>
+      <figure class="lightbox-figure">
+        <div class="lightbox-media">
+          <img id="lightboxImg" src="" alt="" class="lightbox-image">
+          <div class="image-loading" id="imageLoading"><span></span></div>
+        </div>
+        <figcaption class="lightbox-info">
+          <div><p class="eyebrow">FROM THE ARCHIVE</p><h2 id="lightboxTitle">Artwork</h2><p id="lightboxArtist">by Tiw</p></div>
+          <span id="lightboxCategory" class="lightbox-category">OC</span>
+        </figcaption>
+      </figure>
+      <button class="lightbox-nav nav-next" id="navNext" type="button" aria-label="Next artwork">→</button>
+      <p class="lightbox-counter" id="lightboxCounter"></p>
     </div>
+  </div>
 
-    <script src="script.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
